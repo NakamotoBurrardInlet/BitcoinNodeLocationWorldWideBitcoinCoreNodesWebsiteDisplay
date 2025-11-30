@@ -1,0 +1,142 @@
+/* --- CSS VARIABLES FOR THEME SWITCHING --- */
+body.dark-mode {
+    --bg-main: #050010;
+    --text-main: #00ff66;
+    --text-accent: #ff00cc;
+    --border-main: #00ff66;
+    --header-bg: rgba(0, 0, 0, 0.7);
+    --map-filter: saturate(1.2) contrast(1.2); /* Neon Effect */
+    --map-tile-url: 'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png';
+    --map-invert: 0; /* No invert needed for dark tiles */
+    --list-bg: rgba(0, 0, 0, 0.9);
+}
+
+body.light-mode {
+    --bg-main: #f0f0f0;
+    --text-main: #111;
+    --text-accent: #007bff;
+    --border-main: #007bff;
+    --header-bg: rgba(255, 255, 255, 0.8);
+    --map-filter: brightness(1) contrast(1); /* Standard look */
+    /* This filter transforms the dark tile layer into a light one for consistency */
+    --map-invert: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%); 
+    --map-tile-url: 'https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}{r}.png';
+    --list-bg: rgba(255, 255, 255, 0.9);
+}
+
+/* Global Reset & Base Styling */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+/* --- HUE CYCLING & FLICKER ANIMATIONS (Dark Mode Only) --- */
+@keyframes hueCycle { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+body.dark-mode #bg-canvas { animation: hueCycle 15s linear infinite; }
+body.dark-mode .glitch-text { animation: flicker 0.03s infinite alternate; }
+
+@keyframes flicker {
+    0%, 100% { text-shadow: 0 0 10px var(--text-accent); opacity: 1; }
+    45% { opacity: 0.9; text-shadow: none; }
+    55% { opacity: 1; text-shadow: 0 0 8px var(--text-main); }
+    80% { opacity: 0.95; }
+}
+
+/* --- LAYOUT --- */
+.main-interface { position: relative; z-index: 10; height: 100vh; padding: 1vw; }
+.terminal-header { text-align: center; padding: 10px; border-bottom: 2px solid var(--border-main); margin-bottom: 10px; background: var(--header-bg); }
+.main-content-area { display: flex; height: calc(100vh - 80px); /* Adjust for header height */ }
+
+/* --- SIDEBAR (The Scroll Up/Down Bar) --- */
+.sidebar {
+    width: 25%;
+    min-width: 250px;
+    margin-right: 10px;
+    border: 4px solid var(--border-main);
+    box-shadow: 0 0 15px var(--border-main);
+    background: var(--list-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-title {
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 2px solid var(--border-main);
+}
+
+.scrollable-list {
+    flex-grow: 1;
+    overflow-y: scroll; /* Makes the list scrollable */
+    padding: 5px;
+}
+
+.node-item {
+    padding: 5px;
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.node-item:hover {
+    background-color: var(--border-main);
+    color: var(--bg-main);
+}
+
+/* --- MAP AREA --- */
+.map-area-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.control-btn {
+    padding: 8px 15px;
+    background: var(--list-bg);
+    color: var(--text-main);
+    border: 2px solid var(--border-main);
+    box-shadow: 0 0 5px var(--border-main);
+    cursor: pointer;
+    font-family: monospace;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+.control-btn:hover {
+    background: var(--border-main);
+    color: var(--bg-main);
+    box-shadow: 0 0 10px var(--border-main);
+}
+
+.map-grid-panel {
+    flex-grow: 1;
+    border: 4px solid var(--border-main);
+    box-shadow: 0 0 40px var(--border-main);
+    filter: var(--map-filter);
+    overflow: hidden;
+}
+
+/* Target the Leaflet tiles for the Dark/Light switch visual hack */
+.leaflet-tile-pane, 
+.leaflet-control-container .leaflet-control-zoom {
+    filter: var(--map-invert); 
+}
+
+/* Marker Cluster Styling */
+.marker-cluster {
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 3px solid var(--border-main);
+    box-shadow: 0 0 15px var(--border-main);
+}

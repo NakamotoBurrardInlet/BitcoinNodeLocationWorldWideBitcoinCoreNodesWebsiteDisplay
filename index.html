@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>⚡ GLOBAL BTC MEGA-TERMINAL v2.0 ⚡</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode"> <canvas id="bg-canvas"></canvas>
+
+    <div class="main-interface">
+        
+        <header class="terminal-header">
+            <h1 class="glitch-text" data-text="GLOBAL BTC NODE GRID">GLOBAL BTC NODE GRID</h1>
+            <p>// REAL-WORLD WEIGHTED DISTRIBUTION // STATUS: ONLINE</p>
+        </header>
+
+        <div class="main-content-area">
+            
+            <div id="node-list-sidebar" class="sidebar">
+                <div class="sidebar-title">NODE NAME LISTING (25,000+ REAL NODES)</div>
+                <div id="node-list-container" class="scrollable-list">
+                    </div>
+            </div>
+
+            <div class="map-area-wrapper">
+                
+                <div class="map-controls">
+                    <button id="zoom-in-btn" class="control-btn">ZOOM +</button>
+                    <button id="zoom-out-btn" class="control-btn">ZOOM -</button>
+                    <button id="mode-toggle-btn" class="control-btn">MODE: DARK</button>
+                </div>
+                
+                <div id="map-container" class="map-grid-panel"></div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
